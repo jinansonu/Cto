@@ -21,7 +21,7 @@ def generate_business_plan(
     """Generate a comprehensive business plan document."""
     if not business_name or not business_name.strip():
         raise ValueError("Business name must be provided")
-    goal_items = [goal.strip() for goal in goals if goal and goal.strip()]
+    goal_items = [stripped for goal in goals if (stripped := goal.strip())]
     if not goal_items:
         raise ValueError("At least one business goal must be supplied")
 
